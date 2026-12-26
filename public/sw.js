@@ -1,17 +1,19 @@
-const CACHE_NAME = 'lumicast-pro-v2';
-const CORE_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/icon.svg',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/icon-maskable-512.png',
+const CACHE_NAME = 'lumicast-pro-v3';
+const RELATIVE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
 ];
 
 self.addEventListener('install', (event) => {
+  const scope = self.registration.scope;
+  const urls = RELATIVE_ASSETS.map((p) => new URL(p, scope).toString());
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => undefined)
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(urls)).catch(() => undefined)
   );
   self.skipWaiting();
 });
@@ -30,10 +32,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests fall back to cached SPA shell for offline Android launch
+  const fallbackIndex = new URL('./index.html', self.registration.scope).toString();
+
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request).catch(() => caches.match('/index.html'))
+      fetch(event.request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(fallbackIndex, copy)).catch(() => undefined);
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match(fallbackIndex)))
     );
     return;
   }

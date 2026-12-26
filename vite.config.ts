@@ -91,7 +91,8 @@ function lumicastRelayPlugin(useHttps: boolean): Plugin {
 }
 
 export default defineConfig(() => {
-  const useHttps = process.env.VITE_NO_HTTPS !== '1';
+  const isGhPages = process.env.GITHUB_PAGES === '1';
+  const useHttps = !isGhPages && process.env.VITE_NO_HTTPS !== '1';
   const plugins: PluginOption[] = [
     react(),
     tailwindcss(),
@@ -102,6 +103,7 @@ export default defineConfig(() => {
   }
 
   return {
+    base: isGhPages ? '/lumicast-pro/' : '/',
     plugins,
     optimizeDeps: {
       entries: ['index.html'],

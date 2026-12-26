@@ -33,9 +33,18 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 function resolveDisplayMode(): DisplayMode {
-  const path = window.location.pathname.toLowerCase();
-  if (path.startsWith('/projector')) return 'projector';
-  if (path.startsWith('/remote')) return 'remote';
+  const params = new URLSearchParams(window.location.search);
+  const qMode = params.get('mode')?.toLowerCase();
+  if (qMode === 'projector') return 'projector';
+  if (qMode === 'remote') return 'remote';
+
+  const hash = window.location.hash.toLowerCase();
+  if (hash.includes('projector')) return 'projector';
+  if (hash.includes('remote')) return 'remote';
+
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  if (path.endsWith('/projector')) return 'projector';
+  if (path.endsWith('/remote')) return 'remote';
   return 'mirror';
 }
 
@@ -277,7 +286,7 @@ const StudioWorkspace: React.FC = () => {
               ) : (
                 <button
                   type="button"
-                  onClick={() => window.open('/projector', '_blank', 'noopener')}
+                  onClick={() => window.open(`${import.meta.env.BASE_URL}?mode=projector`, '_blank', 'noopener')}
                   className="absolute bottom-2 right-2 min-h-9 px-3 rounded-lg bg-black/85 border border-[#7a1111] text-[11px] font-bold text-[#ff6666] flex items-center gap-1.5 backdrop-blur"
                 >
                   <Radio className="w-3.5 h-3.5" />

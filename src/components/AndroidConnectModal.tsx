@@ -32,32 +32,38 @@ export const AndroidConnectModal: React.FC<AndroidConnectModalProps> = ({
 }) => {
   const [route, setRoute] = useState<'/' | '/remote' | '/projector'>('/remote');
   const [lanUrls, setLanUrls] = useState<string[]>([]);
-  const [selectedBase, setSelectedBase] = useState<string>(window.location.origin);
+  const basePath = import.meta.env.BASE_URL || '/';
+  const defaultAppBase = `${window.location.origin}${basePath.endsWith('/') ? basePath : `${basePath}/`}`;
+  const [selectedBase, setSelectedBase] = useState<string>(defaultAppBase);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
   useEffect(() => {
     if (!open) return;
-    fetch('/api/network-info')
+    fetch(`${basePath}api/network-info`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { protocol: string; port: number; lanIps: string[] } | null) => {
         if (data && data.lanIps?.length > 0) {
-          const bases = data.lanIps.map((ip) => `${data.protocol}://${ip}:${data.port}`);
+          const bases = data.lanIps.map((ip) => `${data.protocol}://${ip}:${data.port}/`);
           setLanUrls(bases);
           if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
             setSelectedBase(bases[0]);
           } else {
-            setSelectedBase(window.location.origin);
+            setSelectedBase(defaultAppBase);
           }
         } else {
-          setSelectedBase(window.location.origin);
+          setSelectedBase(defaultAppBase);
         }
       })
       .catch(() => {
-        setSelectedBase(window.location.origin);
+        setSelectedBase(defaultAppBase);
       });
-  }, [open]);
+  }, [open, basePath, defaultAppBase]);
 
-  const targetUrl = `${selectedBase}${route === '/' ? '/' : route}`;
+  const normalizedBase = selectedBase.endsWith('/') ? selectedBase : `${selectedBase}/`;
+  const targetUrl =
+    route === '/'
+      ? normalizedBase
+      : `${normalizedBase}?mode=${route.replace('/', '')}`;
 
   useEffect(() => {
     if (!open || !targetUrl) return;

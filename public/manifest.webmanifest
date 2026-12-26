@@ -1,11 +1,11 @@
 {
-  "id": "com.lumicast.pro.pwa",
+  "id": "lumicast-pro-pwa",
   "name": "LumiCast Pro — Estudio Automotriz",
   "short_name": "LumiCast Pro",
   "description": "Control de proyección 4K y light painting automotriz para XGIMI Horizon Pro + Sony A7 III",
   "lang": "es",
-  "start_url": "/?source=pwa",
-  "scope": "/",
+  "start_url": "./?source=pwa",
+  "scope": "./",
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
@@ -14,25 +14,25 @@
   "categories": ["photography", "utilities"],
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable-512.png",
+      "src": "./icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -40,18 +40,18 @@
   ],
   "shortcuts": [
     {
-      "name": "Control Remoto (/remote)",
+      "name": "Control Remoto",
       "short_name": "Remoto",
-      "description": "Abrir panel Darkroom para controlar /projector en red Wi-Fi",
-      "url": "/remote",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "description": "Abrir panel Darkroom remoto",
+      "url": "./?mode=remote",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Lienzo Proyector (/projector)",
+      "name": "Lienzo Proyector",
       "short_name": "Proyector",
       "description": "Abrir lienzo 4K negro puro sin interfaz",
-      "url": "/projector",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "./?mode=projector",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
