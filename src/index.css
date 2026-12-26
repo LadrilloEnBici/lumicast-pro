@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+
+  html,
+  body,
+  #root {
+    background-color: #000000;
+    color: #c95c5c;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Xiaomi 14T / HyperOS Punch-hole & Gesture Bar Safe Area Utilities */
+.safe-top {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+}
+
+.safe-bottom {
+  padding-bottom: max(5.5rem, calc(env(safe-area-inset-bottom, 0px) + 4.5rem));
+}
+
+.safe-x {
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+/* Darkroom Crimson Custom Range Sliders (tuned for 6.67" Android touch precision) */
+input[type='range'].darkroom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  touch-action: none;
+  cursor: pointer;
+}
+
+input[type='range'].darkroom-slider:focus {
+  outline: none;
+}
+
+input[type='range'].darkroom-slider::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 9999px;
+  background: #220505;
+  border: 1px solid #4d0a0a;
+}
+
+input[type='range'].darkroom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  background: #990000;
+  border: 2px solid #cc2222;
+  box-shadow: 0 0 8px rgba(153, 0, 0, 0.55);
+}
+
+input[type='range'].darkroom-slider::-moz-range-track {
+  height: 7px;
+  border-radius: 9999px;
+  background: #220505;
+  border: 1px solid #4d0a0a;
+}
+
+input[type='range'].darkroom-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #990000;
+  border: 2px solid #cc2222;
+  box-shadow: 0 0 8px rgba(153, 0, 0, 0.55);
+}
+
+/* Hide scrollbars subtly in darkroom */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
